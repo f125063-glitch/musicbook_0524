@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="兒童故事機：包含三隻小豬、龜兔賽跑、金斧銀斧、生金蛋的雞、狼來了、小紅帽六則注音故事，支援語音朗讀與字幕同步。">
+    <title>兒童故事機 🎙️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="top-panel" class="panel">
+        <div class="story-select-wrapper">
+            <div class="story-select-icon" aria-hidden="true">📖</div>
+            <select id="story-select" class="unselected" aria-label="選擇故事書">
+                <option value="" disabled selected>點擊並選擇故事書...</option>
+                <option value="pigs">🐷 三隻小豬</option>
+                <option value="tortoise">🐢 龜兔賽跑</option>
+                <option value="axes">🪓 金斧銀斧</option>
+                <option value="hen">🐔 生金蛋的雞</option>
+                <option value="wolf">🐺 狼來了！</option>
+                <option value="redhood">🧣 小紅帽</option>
+            </select>
+        </div>
+        <div class="font-controls">
+            <button id="btn-font-up"      class="control-btn font-btn" aria-label="大字體">🔤 大字體</button>
+            <button id="btn-font-default" class="control-btn font-btn" aria-label="預設字體">🔣 預設</button>
+            <button id="btn-font-down"    class="control-btn font-btn" aria-label="小字體">🔡 小字體</button>
+        </div>
+    </div>
+
+    <div id="middle-panel" class="panel">
+        <div id="image-container">
+            <img id="story-image" src="" alt="故事插圖" style="display: none;">
+            <div id="placeholder" class="placeholder">請選擇上方故事開始！</div>
+        </div>
+        <div id="subtitle-container" aria-live="polite" aria-label="故事字幕">
+            <!-- 注音字幕由 script.js 動態注入 -->
+        </div>
+    </div>
+
+    <div id="bottom-panel" class="panel">
+        <button id="btn-play"      class="control-btn" disabled aria-label="播放故事">▶️ 播放</button>
+        <button id="btn-pause"     class="control-btn" disabled aria-label="暫停播放">⏸️ 暫停</button>
+        <button id="btn-stop"      class="control-btn" disabled aria-label="停止並重頭">⏹️ 停止</button>
+        <select id="speed-select"  class="control-btn speed-select" disabled aria-label="調整播放速度">
+            <option value="" disabled selected>調整播放速度...</option>
+            <option value="0.5">🐢 0.5倍速</option>
+            <option value="1.5">🐰 1.5倍速</option>
+            <option value="2.0">🚀 2.0倍速</option>
+        </select>
+        <div class="vol-controls" role="group" aria-label="音量調整">
+            <span style="font-size: 1.5rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);" aria-hidden="true">🔉</span>
+            <input type="range" id="vol-slider" min="0" max="1" step="0.1" value="0.5"
+                   disabled aria-label="音量" aria-valuemin="0" aria-valuemax="1">
+            <span style="font-size: 1.5rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);" aria-hidden="true">🔊</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
