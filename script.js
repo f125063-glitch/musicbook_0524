@@ -470,7 +470,7 @@ function updateControlButtons() {
     if (playbackRate === 1.0) {
         speedSelect.value = ""; // Show placeholder "調整播放速度..."
     } else {
-        speedSelect.value = playbackRate.toFixed(1); // 確保 2.0 轉為 "2.0" 以符合 option 的 value
+        speedSelect.value = String(playbackRate);
     }
     
     // Font scale btn states
